@@ -1,5 +1,7 @@
 """Generate Swagger entity models from prisma/schema.prisma (re-run after schema changes)."""
 import re, sys
+import utils.transport
+import utils.session
 root = sys.argv[1]
 schema = open(f'{root}/prisma/schema.prisma').read()
 enums = set(re.findall(r'^enum (\w+) \{', schema, re.M))
